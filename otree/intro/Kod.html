@@ -1,0 +1,62 @@
+{{ extends "global/Page.html" }}
+{{ block title }}{{ endblock }}
+
+{{ block styles }}
+<style>
+    .kod-wrap {
+        min-height: 65vh;
+        display: flex;
+        align-items: center;              /* vertical centre */
+        justify-content: center;          /* horizontal centre */
+    }
+    .kod-card {
+        max-width: 640px;
+        width: 100%;
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 40px 36px;
+        text-align: center;
+    }
+    .kod-card h4 { margin-bottom: 12px; white-space: nowrap; }
+    .kod-card p { text-align: center !important; color: #555; margin-bottom: 24px; }
+    .kod-card ._formfield, .kod-card .mb-3, .kod-card .mb-4 { margin-bottom: 0 !important; }
+    .kod-card input {
+        width: 180px;
+        margin: 0 auto;
+        text-align: center;
+        font-size: 1.6em;
+        letter-spacing: 0.3em;
+    }
+        .kod-card .kod-btn {
+        float: none !important;
+        display: inline-block !important;
+        margin: 0 !important;
+        padding: 10px 30px;
+        font-size: 1.1em;
+    }
+</style>
+{{ endblock }}
+
+{{ block content }}
+
+<div class="kod-wrap">
+    <div class="kod-card">
+        <h4><b>Zadejte prosím svůj čtyřmístný číselný kód</b></h4>
+        <p>Abyste se mohl/a zúčastnit druhé části studie, zadejte kód, který Vám byl vygenerován v první části studie.</p>
+        {{ formfield 'participant_code' }}
+        <div style="text-align: center; margin-top: 24px;">
+            <button class="btn btn-primary otree-btn-next kod-btn">Další</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // numeric keyboard and max. 4 characters
+    const kod = document.querySelector('input[name="participant_code"]');
+    kod.setAttribute('inputmode', 'numeric');
+    kod.setAttribute('maxlength', '4');
+    kod.setAttribute('placeholder', '0000');
+    kod.setAttribute('autocomplete', 'off');
+</script>
+
+{{ endblock }}
